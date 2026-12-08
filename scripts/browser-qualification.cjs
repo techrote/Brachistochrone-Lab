@@ -101,8 +101,11 @@ try{
   let r=(await state()).refinement;assert.equal(r.rows.length,3);assert(r.rows.every(q=>q.times.length===3&&q.statusStable));
   await preset('contact');await page.locator('#refine').click();
   await page.waitForFunction(()=>{const s=window.BrachistoLab.getState();return!s.refining&&s.refinement&&s.refinement.kind==='three-resolution'},null,{timeout:60000});
-  r=(await state()).refinement;assert(r.rows.some(q=>q.statuses.includes('detached')));
-  assert((await page.locator('#refinementResult').textContent()).includes('event'));
+  r=(await state()).refinement;const detached=r.rows.find(q=>q.statuses.includes('detached'));assert(detached);
+  assert(detached.outcomes.every(q=>q.kind==='event'&&q.status==='detached'&&Number.isFinite(q.time)&&Number.isFinite(q.x)&&Number.isFinite(q.y)));
+  assert(Number.isFinite(detached.timeDifference)&&Number.isFinite(detached.positionDifference));
+  assert(Math.abs(detached.timeDifference-Math.abs(detached.outcomes[1].time-detached.outcomes[2].time))<1e-12);
+  assert((await page.locator('#refinementResult').textContent()).includes('Δposition'));
  });
  await check('Saved JSON round trips; malformed imports do not mutate current work',async()=>{
   const original=await config(),text=await download('#exportConfig','experiment.json');assert.deepEqual(JSON.parse(text),original);
@@ -128,11 +131,13 @@ try{
  });
  await check('Guide and responsive desktop/mobile layouts remain usable',async()=>{
   await page.locator('#helpToggle').click();assert(await page.locator('#guide').isVisible());await page.locator('#closeGuide').click();assert.equal(await page.locator('#guide').isVisible(),false);
-  await preset('classic');await page.evaluate(()=>window.scrollTo(0,0));
+  await preset('classic');await page.evaluate(()=>{window.scrollTo(0,0);const controls=document.querySelector('.controls');controls.scrollTop=0;controls.querySelectorAll('.table-scroll').forEach(t=>{t.scrollTop=0})});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   await page.screenshot({path:path.join(out,prefix+'-desktop.png'),fullPage:true});
   await page.setViewportSize({width:390,height:844});await page.waitForFunction(()=>document.documentElement.clientWidth===390);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert(await page.locator('#play').isEnabled());
+  const positions=await page.evaluate(()=>({arena:document.querySelector('.arena-panel').getBoundingClientRect().top,controls:document.querySelector('.controls').getBoundingClientRect().top,optimiser:document.querySelector('.optimise-panel').getBoundingClientRect().top}));
+  assert(positions.arena<positions.controls&&positions.controls<positions.optimiser);
   await page.screenshot({path:path.join(out,prefix+'-mobile.png'),fullPage:true});await page.setViewportSize({width:1600,height:1100});
  });
  await check('Single-file build works with network disabled and identical mechanics',async()=>{

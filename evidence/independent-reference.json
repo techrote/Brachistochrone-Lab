@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "method": "Independent time-domain fixed-step RK4 on analytic parabolic tracks",
+  "integrator": "Python standard library; exact shape derivatives; endpoint root bisection",
+  "model": "y down; g(y)=g0+gradient*y; kappa positive in valleys; centre-of-mass paths",
+  "sourceSHA256": "2516cd3f040714c91754de02d155964f7b1da725a76601b2ac926606d9e3e107",
+  "meaning": "Refinement differences are measured evidence, not rigorous error bounds or global-optimality proofs.",
+  "cases": [
+    {
+      "id": "ramp-coulomb",
+      "shape": {
+        "span": 12.0,
+        "drop": 6.0,
+        "bow": 0.0
+      },
+      "params": {
+        "gravity": 9.81,
+        "gravityGradient": 0.0,
+        "beta": 0.0,
+        "friction": 0.15,
+        "drag": 0.0,
+        "linearDrag": 0.0,
+        "launch": 0.0,
+        "contact": "rail"
+      },
+      "levels": [
+        {
+          "dt": 0.008,
+          "time": 2.9559160898273933,
+          "speed": 9.077664897979012,
+          "length": 13.416407864998742,
+          "dissipated": 17.658,
+          "energyResidual": 1.6342482922482304e-13
+        },
+        {
+          "dt": 0.004,
+          "time": 2.9559160898273924,
+          "speed": 9.077664897979012,
+          "length": 13.416407864998739,
+          "dissipated": 17.657999999999994,
+          "energyResidual": 1.5631940186722204e-13
+        },
+        {
+          "dt": 0.002,
+          "time": 2.9559160898272854,
+          "speed": 9.077664897979009,
+          "length": 13.416407864998728,
+          "dissipated": 17.657999999999983,
+          "energyResidual": 1.1013412404281553e-13
+        },
+        {
+          "dt": 0.001,
+          "time": 2.9559160898271757,
+          "speed": 9.077664897979012,
+          "length": 13.416407864998742,
+          "dissipated": 17.657999999999998,
+          "energyResidual": 1.5276668818842154e-13
+        }
+      ],
+      "referenceTime": 2.9559160898271757,
+      "refinementDelta": 1.0969003483296547e-13
+    },
+    {
+      "id": "ramp-mixed-drag",
+      "shape": {
+        "span": 12.0,
+        "drop": 6.0,
+        "bow": 0.0
+      },
+      "params": {
+        "gravity": 9.81,
+        "gravityGradient": 0.0,
+        "beta": 0.0,
+        "friction": 0.0,
+        "drag": 0.08,
+        "linearDrag": 0.25,
+        "launch": 1.5,
+        "contact": "rail"
+      },
+      "levels": [
+        {
+          "dt": 0.008,
+          "time": 2.944517512663361,
+          "speed": 5.82664062424206,
+          "length": 13.416407864998739,
+          "dissipated": 43.01012951837121,
+          "energyResidual": 4.0517278421248193e-10
+        },
+        {
+          "dt": 0.004,
+          "time": 2.944517512659292,
+          "speed": 5.826640624269587,
+          "length": 13.416407864998746,
+          "dissipated": 43.01012951783094,
+          "energyResidual": 2.5288215965701966e-11
+        },
+        {
+          "dt": 0.002,
+          "time": 2.9445175126589334,
+          "speed": 5.826640624271298,
+          "length": 13.416407864998757,
+          "dissipated": 43.01012951779742,
+          "energyResidual": 1.7266188478970435e-12
+        },
+        {
+          "dt": 0.001,
+          "time": 2.944517512658805,
+          "speed": 5.826640624271404,
+          "length": 13.416407864998735,
+          "dissipated": 43.01012951779521,
+          "energyResidual": 1.4210854715202004e-13
+        }
+      ],
+      "referenceTime": 2.944517512658805,
+      "refinementDelta": 1.283417816466681e-13
+    },
+    {
+      "id": "curved-coulomb",
+      "shape": {
+        "span": 12.0,
+        "drop": 6.0,
+        "bow": 0.65
+      },
+      "params": {
+        "gravity": 9.81,
+        "gravityGradient": 0.0,
+        "beta": 0.0,
+        "friction": 0.08,
+        "drag": 0.0,
+        "linearDrag": 0.0,
+        "launch": 0.0,
+        "contact": "rail"
+      },
+      "levels": [
+        {
+          "dt": 0.008,
+          "time": 2.181527717927792,
+          "speed": 8.432403435009036,
+          "length": 15.724697827209086,
+          "dissipated": 23.307286156505,
+          "energyResidual": 1.8810695223692164e-09
+        },
+        {
+          "dt": 0.004,
+          "time": 2.1815277178851304,
+          "speed": 8.432403434708917,
+          "length": 15.7246978270818,
+          "dissipated": 23.307286157280355,
+          "energyResidual": 1.2572698437907093e-10
+        },
+        {
+          "dt": 0.002,
+          "time": 2.181527717882456,
+          "speed": 8.432403434689279,
+          "length": 15.724697827073543,
+          "dissipated": 23.307286157328278,
+          "energyResidual": 8.057554623519536e-12
+        },
+        {
+          "dt": 0.001,
+          "time": 2.1815277178821852,
+          "speed": 8.432403434688007,
+          "length": 15.724697827073047,
+          "dissipated": 23.307286157331276,
+          "energyResidual": 3.055333763768431e-13
+        }
+      ],
+      "referenceTime": 2.1815277178821852,
+      "refinementDelta": 2.708944180085382e-13
+    },
+    {
+      "id": "curved-quadratic-drag",
+      "shape": {
+        "span": 12.0,
+        "drop": 6.0,
+        "bow": 0.4
+      },
+      "params": {
+        "gravity": 9.81,
+        "gravityGradient": 0.0,
+        "beta": 0.0,
+        "friction": 0.0,
+        "drag": 0.045,
+        "linearDrag": 0.0,
+        "launch": 0.0,
+        "contact": "rail"
+      },
+      "levels": [
+        {
+          "dt": 0.008,
+          "time": 2.3402392773134815,
+          "speed": 6.890663616035962,
+          "length": 14.323094371764974,
+          "dissipated": 35.11937747061101,
+          "energyResidual": 5.291909133120498e-09
+        },
+        {
+          "dt": 0.004,
+          "time": 2.3402392773133576,
+          "speed": 6.8906636157701495,
+          "length": 14.323094371787366,
+          "dissipated": 35.11937746748265,
+          "energyResidual": 3.319229335829732e-10
+        },
+        {
+          "dt": 0.002,
+          "time": 2.34023927731332,
+          "speed": 6.89066361575341,
+          "length": 14.323094371788713,
+          "dissipated": 35.11937746728688,
+          "energyResidual": 2.0811796730413334e-11
+        },
+        {
+          "dt": 0.001,
+          "time": 2.3402392773132052,
+          "speed": 6.890663615752362,
+          "length": 14.323094371788784,
+          "dissipated": 35.11937746727454,
+          "energyResidual": 1.2434497875801753e-12
+        }
+      ],
+      "referenceTime": 2.3402392773132052,
+      "refinementDelta": 1.1457501614131615e-13
+    },
+    {
+      "id": "curved-variable-gravity",
+      "shape": {
+        "span": 12.0,
+        "drop": 6.0,
+        "bow": 0.3
+      },
+      "params": {
+        "gravity": 9.81,
+        "gravityGradient": 0.4,
+        "beta": 0.0,
+        "friction": 0.0,
+        "drag": 0.0,
+        "linearDrag": 0.0,
+        "launch": 0.75,
+        "contact": "rail"
+      },
+      "levels": [
+        {
+          "dt": 0.008,
+          "time": 1.9245251810152941,
+          "speed": 11.518788998753033,
+          "length": 13.92973663557987,
+          "dissipated": 0.0,
+          "energyResidual": -1.1030465429939795e-09
+        },
+        {
+          "dt": 0.004,
+          "time": 1.9245251809964186,
+          "speed": 11.518788998842918,
+          "length": 13.929736635676296,
+          "dissipated": 0.0,
+          "energyResidual": -6.768630100850714e-11
+        },
+        {
+          "dt": 0.002,
+          "time": 1.9245251809952404,
+          "speed": 11.518788998848418,
+          "length": 13.929736635682529,
+          "dissipated": 0.0,
+          "energyResidual": -4.334310688136611e-12
+        },
+        {
+          "dt": 0.001,
+          "time": 1.9245251809950645,
+          "speed": 11.518788998848768,
+          "length": 13.929736635682893,
+          "dissipated": 0.0,
+          "energyResidual": -2.984279490192421e-13
+        }
+      ],
+      "referenceTime": 1.9245251809950645,
+      "refinementDelta": 1.758593271006248e-13
+    },
+    {
+      "id": "rolling-combined",
+      "shape": {
+        "span": 12.0,
+        "drop": 6.0,
+        "bow": 0.55
+      },
+      "params": {
+        "gravity": 9.81,
+        "gravityGradient": 0.35,
+        "beta": 0.4,
+        "friction": 0.02,
+        "drag": 0.015,
+        "linearDrag": 0.1,
+        "launch": 0.5,
+        "contact": "rail"
+      },
+      "levels": [
+        {
+          "dt": 0.008,
+          "time": 2.4522219837247956,
+          "speed": 7.219288041279444,
+          "length": 15.099262953392714,
+          "dissipated": 28.85231612649979,
+          "energyResidual": 2.572037527404092e-09
+        },
+        {
+          "dt": 0.004,
+          "time": 2.452221983706251,
+          "speed": 7.219288041141094,
+          "length": 15.099262953476407,
+          "dissipated": 28.852316125491402,
+          "energyResidual": 1.6534401625634132e-10
+        },
+        {
+          "dt": 0.002,
+          "time": 2.45222198370505,
+          "speed": 7.219288041132082,
+          "length": 15.09926295348149,
+          "dissipated": 28.852316125427716,
+          "energyResidual": 1.0602019262506701e-11
+        },
+        {
+          "dt": 0.001,
+          "time": 2.452221983704867,
+          "speed": 7.219288041131507,
+          "length": 15.099262953481801,
+          "dissipated": 28.852316125423737,
+          "energyResidual": 7.823186543021166e-13
+        }
+      ],
+      "referenceTime": 2.452221983704867,
+      "refinementDelta": 1.829647544582258e-13
+    },
+    {
+      "id": "weaker-field-at-depth",
+      "shape": {
+        "span": 12.0,
+        "drop": 6.0,
+        "bow": 0.45
+      },
+      "params": {
+        "gravity": 9.81,
+        "gravityGradient": -0.4,
+        "beta": 0.0,
+        "friction": 0.0,
+        "drag": 0.0,
+        "linearDrag": 0.15,
+        "launch": 0.0,
+        "contact": "rail"
+      },
+      "levels": [
+        {
+          "dt": 0.008,
+          "time": 2.2623303002296735,
+          "speed": 8.3493710512886,
+          "length": 14.558272084649353,
+          "dissipated": 16.804001524776165,
+          "energyResidual": 8.242189153406798e-10
+        },
+        {
+          "dt": 0.004,
+          "time": 2.2623303002112714,
+          "speed": 8.349371051195895,
+          "length": 14.558272084686822,
+          "dissipated": 16.804001524778545,
+          "energyResidual": 5.256950430521101e-11
+        },
+        {
+          "dt": 0.002,
+          "time": 2.262330300210092,
+          "speed": 8.349371051189978,
+          "length": 14.558272084689115,
+          "dissipated": 16.80400152477854,
+          "energyResidual": 3.1654678878112463e-12
+        },
+        {
+          "dt": 0.001,
+          "time": 2.262330300209907,
+          "speed": 8.349371051189623,
+          "length": 14.558272084689248,
+          "dissipated": 16.80400152477854,
+          "energyResidual": 1.9539925233402755e-13
+        }
+      ],
+      "referenceTime": 2.262330300209907,
+      "refinementDelta": 1.8474111129762605e-13
+    }
+  ]
+}

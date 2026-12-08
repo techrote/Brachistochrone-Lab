@@ -1,0 +1,487 @@
+{
+  "schema": 1,
+  "disposition": "Experimental / Draft / HOLD",
+  "scope": "Independent adversarial review of the signed-field energy-barrier correction. This does not replace the complete final CI programme.",
+  "runtime": "Isolated V8 executing immutable GitHub blob",
+  "source": {
+    "path": "mechanics.js",
+    "gitBlobSha": "902e7ccbebd883ea4f7f50ee5373240ea967fd39"
+  },
+  "analyticProblem": {
+    "geometry": "Straight vertical path y=0 to target, x=0, with exact supplied tangent and arc length.",
+    "parameters": {
+      "gravity": -2,
+      "gravityGradient": 1,
+      "beta": 0,
+      "friction": 0,
+      "linearDrag": 0,
+      "drag": 0
+    },
+    "squaredSpeed": "q(y) = launch^2 - 4*y + y^2",
+    "belowCritical": "For launch < 2: y_stop = 2 - sqrt(4 - launch^2), t_stop = atanh(launch/2).",
+    "critical": "For launch = 2: y(t)=2(1-exp(-t)); target y=2 or greater is not reached in finite time.",
+    "aboveCritical": "For launch > 2: t(Y)=asinh((Y-2)/sqrt(launch^2-4))+asinh(2/sqrt(launch^2-4))."
+  },
+  "analyticCases": [
+    {
+      "launch": 1,
+      "status": "stalled",
+      "reason": "insufficient-energy",
+      "asymptotic": false,
+      "distance": 0.2679491924063768,
+      "event": {
+        "type": "stalled",
+        "reason": "insufficient-energy",
+        "s": 0.2679491924063768,
+        "t": 0.5493061442472514,
+        "x": 0,
+        "y": 0.2679491924063768,
+        "v": 0,
+        "normal": 0,
+        "requiredStaticFriction": 0
+      },
+      "time": 0.5493061442472514,
+      "exact": {
+        "status": "stalled",
+        "distance": 0.2679491924311228,
+        "time": 0.5493061443340548
+      },
+      "timeIsInfinite": false,
+      "exactTimeIsInfinite": false,
+      "eventTimeIsInfinite": false
+    },
+    {
+      "launch": 1.999999,
+      "status": "stalled",
+      "reason": "insufficient-energy",
+      "asymptotic": false,
+      "distance": 1.9980000002251475,
+      "event": {
+        "type": "stalled",
+        "reason": "insufficient-energy",
+        "s": 1.9980000002251475,
+        "t": 7.6009023220410965,
+        "x": 0,
+        "y": 1.9980000002251475,
+        "v": 0,
+        "normal": 0,
+        "requiredStaticFriction": 0
+      },
+      "time": 7.6009023220410965,
+      "exact": {
+        "status": "stalled",
+        "distance": 1.9980000002500822,
+        "time": 7.6009023345832
+      },
+      "timeIsInfinite": false,
+      "exactTimeIsInfinite": false,
+      "eventTimeIsInfinite": false
+    },
+    {
+      "launch": 1.9999999999,
+      "status": "stalled",
+      "reason": "insufficient-energy",
+      "asymptotic": false,
+      "distance": 1.9999799999932293,
+      "event": {
+        "type": "stalled",
+        "reason": "insufficient-energy",
+        "s": 1.9999799999932293,
+        "t": 12.206072307002854,
+        "x": 0,
+        "y": 1.9999799999932293,
+        "v": 0,
+        "normal": 0,
+        "requiredStaticFriction": 0
+      },
+      "time": 12.206072307002854,
+      "exact": {
+        "status": "stalled",
+        "distance": 1.9999799999991728,
+        "time": 12.20607260414749
+      },
+      "timeIsInfinite": false,
+      "exactTimeIsInfinite": false,
+      "eventTimeIsInfinite": false
+    },
+    {
+      "launch": 1.999999999999,
+      "status": "stalled",
+      "reason": "insufficient-energy",
+      "asymptotic": false,
+      "distance": 1.9999979998392514,
+      "event": {
+        "type": "stalled",
+        "reason": "insufficient-energy",
+        "s": 1.9999979998392514,
+        "t": 14.508577367241234,
+        "x": 0,
+        "y": 1.9999979998392514,
+        "v": 0,
+        "normal": 0,
+        "requiredStaticFriction": 0
+      },
+      "time": 14.508577367241234,
+      "exact": {
+        "status": "stalled",
+        "distance": 1.9999979999111015,
+        "time": 14.508613290208634
+      },
+      "timeIsInfinite": false,
+      "exactTimeIsInfinite": false,
+      "eventTimeIsInfinite": false
+    },
+    {
+      "launch": 2,
+      "status": "stalled",
+      "reason": "asymptotic-limit",
+      "asymptotic": true,
+      "distance": 1.9999980000000002,
+      "event": {
+        "type": "asymptotic",
+        "reason": "critical-potential-barrier",
+        "s": 2,
+        "t": null,
+        "x": 0,
+        "y": 2,
+        "v": 0,
+        "normal": 0
+      },
+      "time": null,
+      "exact": {
+        "status": "stalled",
+        "distance": 2,
+        "time": null
+      },
+      "timeIsInfinite": true,
+      "exactTimeIsInfinite": true,
+      "eventTimeIsInfinite": true
+    },
+    {
+      "launch": 2.000000000001,
+      "status": "complete",
+      "reason": "arrived",
+      "asymptotic": false,
+      "distance": 10,
+      "time": 30.403520941981746,
+      "exact": {
+        "status": "complete",
+        "distance": 10,
+        "time": 30.403520941537426
+      },
+      "timeIsInfinite": false,
+      "exactTimeIsInfinite": false,
+      "eventTimeIsInfinite": false
+    },
+    {
+      "launch": 2.0000000001,
+      "status": "complete",
+      "reason": "arrived",
+      "asymptotic": false,
+      "distance": 10,
+      "time": 25.79843956946643,
+      "exact": {
+        "status": "complete",
+        "distance": 10,
+        "time": 25.798439569441435
+      },
+      "timeIsInfinite": false,
+      "exactTimeIsInfinite": false,
+      "eventTimeIsInfinite": false
+    },
+    {
+      "launch": 2.000001,
+      "status": "complete",
+      "reason": "arrived",
+      "asymptotic": false,
+      "distance": 10,
+      "time": 16.588099295666613,
+      "exact": {
+        "status": "complete",
+        "distance": 10,
+        "time": 16.588099295689283
+      },
+      "timeIsInfinite": false,
+      "exactTimeIsInfinite": false,
+      "eventTimeIsInfinite": false
+    },
+    {
+      "criticalTarget": 1,
+      "status": "complete",
+      "reason": "arrived",
+      "asymptotic": false,
+      "time": 0.6931471805599453,
+      "exactTime": 0.6931471805599453,
+      "timeIsInfinite": false,
+      "exactTimeIsInfinite": false,
+      "eventTimeIsInfinite": false
+    },
+    {
+      "criticalTarget": 2,
+      "status": "stalled",
+      "reason": "asymptotic-limit",
+      "asymptotic": true,
+      "time": null,
+      "event": {
+        "type": "asymptotic",
+        "reason": "critical-potential-barrier",
+        "s": 2,
+        "t": null,
+        "x": 0,
+        "y": 2,
+        "v": 0,
+        "normal": 0
+      },
+      "exactTime": null,
+      "timeIsInfinite": true,
+      "exactTimeIsInfinite": true,
+      "eventTimeIsInfinite": true
+    }
+  ],
+  "independentDissipativeMethod": "Time-domain RK4 of ds/dt=v and dv/dt from tangential force balance; event found by bisection in the final time step. Uses no app energy or spatial integration routine.",
+  "independentTimeReferenceSource": "function reference(tx,ty,p,dt){\n const alpha=1+(p.beta||0);let t=0,z=[0,p.launch];\n function f(w){const g=p.gravity+p.gravityGradient*ty*w[0],v=w[1];return[v,(g*ty-(p.friction||0)*Math.abs(g*tx)-(p.linearDrag||0)*v-(p.drag||0)*v*Math.abs(v))/alpha];}\n function rk(w,h){const a=f(w),b=f(w.map((v,i)=>v+h*a[i]/2)),c=f(w.map((v,i)=>v+h*b[i]/2)),d=f(w.map((v,i)=>v+h*c[i]));return w.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);}\n for(let n=0;n<100000;n++){\n  const next=rk(z,dt);\n  if(next[1]<=0){let lo=0,hi=dt;for(let k=0;k<55;k++){const h=(lo+hi)/2;if(rk(z,h)[1]>0)lo=h;else hi=h;}const h=(lo+hi)/2,stop=rk(z,h);return{time:t+h,distance:stop[0],y:stop[0]*ty};}\n  z=next;t+=dt;\n }\n throw new Error(\"Independent time integration did not stop\");\n}",
+  "dissipativeCases": [
+    {
+      "id": "vertical-mixed-drag",
+      "tx": 0,
+      "ty": 1,
+      "params": {
+        "gravity": -2,
+        "gravityGradient": 1,
+        "launch": 1,
+        "linearDrag": 0.1,
+        "drag": 0.05
+      },
+      "reference": {
+        "time": 0.5283174907732775,
+        "distance": 0.25483026044192036,
+        "y": 0.25483026044192036
+      },
+      "independentRefinement": {
+        "time": -4.8183679268731794e-14,
+        "y": 4.7684078907650473e-14
+      },
+      "idealBarrier": 0.2679491924311228,
+      "levels": [
+        {
+          "segments": 1,
+          "status": "stalled",
+          "time": 0.5287110421228749,
+          "y": 0.2552094341081101,
+          "timeError": 0.00039355134959739857,
+          "positionError": 0.0003791736661897249
+        },
+        {
+          "segments": 128,
+          "status": "stalled",
+          "time": 0.5283378057711358,
+          "y": 0.25483948538749246,
+          "timeError": 0.00002031499785826174,
+          "positionError": 0.000009224945572094967
+        },
+        {
+          "segments": 1024,
+          "status": "stalled",
+          "time": 0.5283155290638233,
+          "y": 0.25483042209089035,
+          "timeError": -0.000001961709454212368,
+          "positionError": 1.6164896998738243e-7
+        },
+        {
+          "segments": 8192,
+          "status": "stalled",
+          "time": 0.5283178797167087,
+          "y": 0.25483027809968917,
+          "timeError": 3.889434312398521e-7,
+          "positionError": 1.765776880269243e-8
+        }
+      ]
+    },
+    {
+      "id": "slanted-coulomb-and-drag",
+      "tx": 0.6,
+      "ty": 0.8,
+      "params": {
+        "gravity": -2,
+        "gravityGradient": 1,
+        "launch": 1.2,
+        "friction": 0.1,
+        "linearDrag": 0.3,
+        "drag": 0.07
+      },
+      "reference": {
+        "time": 0.6904526699366719,
+        "distance": 0.385901478647718,
+        "y": 0.3087211829181744
+      },
+      "independentRefinement": {
+        "time": -3.530509218307998e-14,
+        "y": 7.549516567451064e-14
+      },
+      "idealBarrier": 0.3999999999999999,
+      "levels": [
+        {
+          "segments": 1,
+          "status": "stalled",
+          "time": 0.6922299671117726,
+          "y": 0.3103954877937213,
+          "timeError": 0.0017772971751007782,
+          "positionError": 0.0016743048755468726
+        },
+        {
+          "segments": 128,
+          "status": "stalled",
+          "time": 0.6906011760601376,
+          "y": 0.3087710510881152,
+          "timeError": 0.00014850612346573033,
+          "positionError": 0.00004986816994079213
+        },
+        {
+          "segments": 1024,
+          "status": "stalled",
+          "time": 0.6904587936526231,
+          "y": 0.3087221629975829,
+          "timeError": 0.00000612371595121175,
+          "positionError": 9.800794085190745e-7
+        },
+        {
+          "segments": 8192,
+          "status": "stalled",
+          "time": 0.6904524171742761,
+          "y": 0.3087212047248613,
+          "timeError": -2.5276239579152815e-7,
+          "positionError": 2.1806686900660566e-8
+        }
+      ]
+    },
+    {
+      "id": "slanted-rolling-resistance",
+      "tx": 0.6,
+      "ty": 0.8,
+      "params": {
+        "gravity": -2,
+        "gravityGradient": 1,
+        "launch": 1,
+        "beta": 0.4,
+        "friction": 0.07,
+        "drag": 0.1
+      },
+      "reference": {
+        "time": 0.9242491019921203,
+        "distance": 0.4422066222612057,
+        "y": 0.3537652978089646
+      },
+      "independentRefinement": {
+        "time": -1.2434497875801753e-14,
+        "y": 1.354472090042691e-14
+      },
+      "idealBarrier": 0.38754845034028995,
+      "levels": [
+        {
+          "segments": 1,
+          "status": "stalled",
+          "time": 0.9245301314466958,
+          "y": 0.3537653259409126,
+          "timeError": 0.0002810294545755321,
+          "positionError": 2.8131947993337292e-8
+        },
+        {
+          "segments": 128,
+          "status": "stalled",
+          "time": 0.9242492997879228,
+          "y": 0.35376529782661237,
+          "timeError": 1.9779580251455542e-7,
+          "positionError": 1.76477721325341e-11
+        },
+        {
+          "segments": 1024,
+          "status": "stalled",
+          "time": 0.9242491056831944,
+          "y": 0.35376529782661237,
+          "timeError": 3.6910741130213864e-9,
+          "positionError": 1.76477721325341e-11
+        },
+        {
+          "segments": 8192,
+          "status": "stalled",
+          "time": 0.9242491049651088,
+          "y": 0.35376529782661237,
+          "timeError": 2.972988522031983e-9,
+          "positionError": 1.76477721325341e-11
+        }
+      ]
+    },
+    {
+      "id": "vertical-rolling-linear-drag",
+      "tx": 0,
+      "ty": 1,
+      "params": {
+        "gravity": -2,
+        "gravityGradient": 1,
+        "launch": 1.2,
+        "beta": 1,
+        "linearDrag": 0.2
+      },
+      "reference": {
+        "time": 1.5596421634006816,
+        "distance": 0.8299813294085213,
+        "y": 0.8299813294085213
+      },
+      "independentRefinement": {
+        "time": -5.6621374255882984e-14,
+        "y": 7.993605777301127e-15
+      },
+      "idealBarrier": 0.9416994755741637,
+      "levels": [
+        {
+          "segments": 1,
+          "status": "stalled",
+          "time": 1.5639237680358773,
+          "y": 0.8336161953920966,
+          "timeError": 0.004281604635195668,
+          "positionError": 0.0036348659835753194
+        },
+        {
+          "segments": 128,
+          "status": "stalled",
+          "time": 1.5596788718468684,
+          "y": 0.8299884151711012,
+          "timeError": 0.00003670844618675062,
+          "positionError": 0.0000070857625799058965
+        },
+        {
+          "segments": 1024,
+          "status": "stalled",
+          "time": 1.5596600572977513,
+          "y": 0.8299830765099614,
+          "timeError": 0.000017893897069631848,
+          "positionError": 0.0000017471014400749496
+        },
+        {
+          "segments": 8192,
+          "status": "stalled",
+          "time": 1.5596440893420493,
+          "y": 0.8299813912526588,
+          "timeError": 0.00000192594136771973,
+          "positionError": 6.18441374777845e-8
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "status": "PASS within stated scope",
+    "analyticCases": 10,
+    "dissipativeCases": 4,
+    "allCoarseDissipativeCasesStopBeforeIdealBarrier": true,
+    "maximumAnalyticRelativeTimeError": 0.000002475975248784101,
+    "maximumDissipativeFineTimeError": 0.00000192594136771973,
+    "maximumDissipativeFinePositionError": 6.18441374777845e-8,
+    "maximumIndependentReferenceRefinement": 7.549516567451064e-14
+  },
+  "interpretation": [
+    "JSON null represents non-finite numeric fields; explicit *IsInfinite booleans preserve the infinite-time interpretation.",
+    "Finite-event time near the critical launch is sensitive to the spatial event tolerance; the 2-1e-12 case has approximately 2.5e-6 relative time error.",
+    "A two-point dissipative trajectory can have millisecond-scale time error despite correct admission. The refinement sequence documents the remaining numerical approximation.",
+    "No further blocking physics finding was identified in these cases."
+  ]
+}

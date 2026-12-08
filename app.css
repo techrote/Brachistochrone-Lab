@@ -11,3 +11,13 @@
 
 
 .optimise-panel .button-row{align-items:center}
+
+/* Put the experiment before its setup on narrow screens, including resized desktops. */
+@media(max-width:800px){
+  .workspace>.main-column{display:contents}
+  .workspace>.main-column>.arena-panel{order:0}
+  .workspace>.controls{order:1}
+  .workspace>.main-column>.optimise-panel{order:2}
+  .workspace>.main-column>.measurements{order:3}
+  .workspace>.main-column>.sweep-panel{order:4}
+}

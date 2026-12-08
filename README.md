@@ -16,7 +16,8 @@ are needed.
 
 The build produces **dist/brachistochrone-lab-offline.html**, with the entire
 application in one file, and **dist/brachistochrone-lab-offline.zip**, containing
-that file, a start guide, license, and SHA-256 source manifest. The candidate's
+that file, a start guide, model documentation, editable experiment recipes,
+numerical evidence, the license, and a SHA-256 source manifest. The candidate's
 [qualification workflow](https://github.com/techrote/Brachistochrone-Lab/actions/workflows/qualification.yml)
 publishes these as downloadable artifacts. The manifest identifies the actual
 application source bytes and the commit used to build them.
@@ -87,6 +88,9 @@ See [MECHANICS.md](docs/MECHANICS.md) for the force law, events, exact straight
 solutions, asymptotic stopping, and numerical limitations.
 
 ## Optimisation and numerical evidence
+
+[VALIDATION.md](docs/VALIDATION.md) records the completed qualification, measured
+errors, independent convergence results, and the source identities of the evidence.
 
 Custom tracks use shape-preserving cubic interpolation with continuous tangent.
 At a curvature jump, one-sided reactions are checked. The optimiser performs
