@@ -1,0 +1,18 @@
+{
+  "name": "brachistochrone-lab",
+  "version": "2.0.0-experimental.1",
+  "private": true,
+  "description": "Dependency-free offline laboratory for mechanical trajectories",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build-offline.js",
+    "reference": "python scripts/independent_reference.py",
+    "qualify": "node scripts/qualify.js",
+    "qualify:optimisation": "node scripts/optimisation-reference.js",
+    "test:browser": "node scripts/browser-qualification.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

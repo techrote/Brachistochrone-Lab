@@ -1,0 +1,59 @@
+name: Offline scientific qualification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qualification-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  qualification:
+    name: Numerical and offline browser checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Analytic and failure regression checks
+        run: npm test
+      - name: Independent time-domain reference
+        run: npm run reference
+      - name: Numerical qualification
+        run: npm run qualify
+      - name: Independent optimisation reference
+        run: npm run qualify:optimisation
+      - name: Build standalone offline application
+        run: npm run build
+      - name: Install browser qualification tools (development only)
+        run: npm install --no-save --package-lock=false playwright@1.65.2
+      - name: Install test browsers
+        run: npx playwright install --with-deps firefox chromium
+      - name: Firefox offline application
+        run: npm run test:browser
+        env:
+          BROWSER: firefox
+      - name: Chromium offline application
+        run: npm run test:browser
+        env:
+          BROWSER: chromium
+      - name: Package completed qualification reports
+        run: npm run build
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: brachistochrone-lab-${{ runner.os }}
+          path: |
+            dist/
+            evidence/
+          if-no-files-found: error

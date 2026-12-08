@@ -1,0 +1,72 @@
+{
+  "schema": "brachistochrone-lab/v1",
+  "version": 1,
+  "experiment": "contact",
+  "geometry": {
+    "span": 12,
+    "drop": 6,
+    "radius": 3,
+    "nodes": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.9,
+        "y": 1.2
+      },
+      {
+        "x": 2.7,
+        "y": 3.6
+      },
+      {
+        "x": 4.8,
+        "y": 1.9
+      },
+      {
+        "x": 7.2,
+        "y": 4.2
+      },
+      {
+        "x": 9.5,
+        "y": 4.7
+      },
+      {
+        "x": 12,
+        "y": 6
+      }
+    ]
+  },
+  "physics": {
+    "gravity": 9.81,
+    "gravityGradient": 0,
+    "beta": 0,
+    "friction": 0,
+    "drag": 0,
+    "linearDrag": 0,
+    "launch": 4,
+    "contact": "surface",
+    "staticFriction": null
+  },
+  "constraints": {
+    "enabled": false,
+    "maxDepth": 8,
+    "maxSlope": null,
+    "maxLength": null
+  },
+  "numerics": {
+    "samplesPerSegment": 24,
+    "substeps": 2,
+    "maxEvaluations": 2400
+  },
+  "playback": {
+    "rate": 1,
+    "repeat": false
+  },
+  "sweep": {
+    "parameter": "launch",
+    "from": 0,
+    "to": 10,
+    "count": 11
+  }
+}

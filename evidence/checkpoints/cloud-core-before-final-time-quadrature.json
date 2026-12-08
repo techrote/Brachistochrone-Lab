@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "runtime": "Cloud V8 orchestration isolate; no browser DOM",
+  "sourceBlobs": {
+    "mechanics": "d1a786a002f6da1d3083c0a32b874a75923ee658",
+    "curves": "9afd64b4af7dc59414b52dd30fbbbe106faa26d3"
+  },
+  "analytic": {
+    "checks": 108,
+    "worstRelative": 2.2231341323397658e-7,
+    "problems": []
+  },
+  "independent": [
+    {
+      "id": "ramp-coulomb",
+      "status": "complete",
+      "time": 2.955916089827395,
+      "reference": 2.9559160898272854,
+      "relativeError": 3.708144902248023e-14,
+      "referenceDelta": 1.0702549957386509e-13
+    },
+    {
+      "id": "ramp-mixed-drag",
+      "status": "complete",
+      "time": 2.944517512659015,
+      "reference": 2.9445175126589334,
+      "relativeError": 2.7755575615628914e-14,
+      "referenceDelta": 3.588240815588506e-13
+    },
+    {
+      "id": "curved-coulomb",
+      "status": "complete",
+      "time": 2.181527720340605,
+      "reference": 2.181527717882456,
+      "relativeError": 1.1268015409626742e-9,
+      "referenceDelta": 2.674749310926927e-12
+    },
+    {
+      "id": "curved-quadratic-drag",
+      "status": "complete",
+      "time": 2.34023940169859,
+      "reference": 2.34023927731332,
+      "relativeError": 5.3150663426038136e-8,
+      "referenceDelta": 3.774758283725532e-14
+    },
+    {
+      "id": "curved-variable-gravity",
+      "status": "complete",
+      "time": 1.9245252595859332,
+      "reference": 1.9245251809952404,
+      "relativeError": 4.0836406700606176e-8,
+      "referenceDelta": 1.1781686737322161e-12
+    },
+    {
+      "id": "rolling-combined",
+      "status": "complete",
+      "time": 2.4522220607516063,
+      "reference": 2.45222198370505,
+      "relativeError": 3.1419079116190574e-8,
+      "referenceDelta": 1.2008172234345693e-12
+    },
+    {
+      "id": "weaker-field-at-depth",
+      "status": "complete",
+      "time": 2.2623304406889235,
+      "reference": 2.262330300210092,
+      "relativeError": 6.209474889828925e-8,
+      "referenceDelta": 1.1790568521519162e-12
+    }
+  ],
+  "scope": "Independent time-domain RK4 versus arc-length browser mechanics. Browser interaction and final repository CI are separate."
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "brachistochrone-lab/v1",
+  "version": 1,
+  "experiment": "classic",
+  "geometry": {
+    "span": 12,
+    "drop": 6,
+    "radius": 3,
+    "nodes": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.1875,
+        "y": 0.22294921874999998
+      },
+      {
+        "x": 0.75,
+        "y": 0.8671875
+      },
+      {
+        "x": 1.6875,
+        "y": 1.85888671875
+      },
+      {
+        "x": 3,
+        "y": 3.0749999999999997
+      },
+      {
+        "x": 4.6875,
+        "y": 4.34326171875
+      },
+      {
+        "x": 6.75,
+        "y": 5.442187499999999
+      },
+      {
+        "x": 9.1875,
+        "y": 6.10107421875
+      },
+      {
+        "x": 12,
+        "y": 6
+      }
+    ]
+  },
+  "physics": {
+    "gravity": 9.81,
+    "gravityGradient": 0,
+    "beta": 0,
+    "friction": 0,
+    "drag": 0,
+    "linearDrag": 0,
+    "launch": 0,
+    "contact": "rail",
+    "staticFriction": null
+  },
+  "constraints": {
+    "enabled": false,
+    "maxDepth": 8,
+    "maxSlope": null,
+    "maxLength": null
+  },
+  "numerics": {
+    "samplesPerSegment": 24,
+    "substeps": 2,
+    "maxEvaluations": 2400
+  },
+  "playback": {
+    "rate": 1,
+    "repeat": false
+  },
+  "sweep": {
+    "parameter": "friction",
+    "from": 0,
+    "to": 0.3,
+    "count": 9
+  }
+}
